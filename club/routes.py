@@ -132,9 +132,20 @@ def delete_team_player_route(team_id, player_id):
 def gallery():
     return render_template('gallery.html')
 
-@app.route('/contact')
+@app.route('/contact', methods=['GET','POST'])
 def contact():
-    return render_template('contact.html')
+    if request.method=='POST':
+        fullName = request.form.get('fullName')
+        email = request.form.get('email')
+        subject = request.form.get('subject')
+        message = request.form.get('message')
+        print(fullName)
+        print(email)
+        print(subject)
+        print(message)
+        flash("Your message has been sent successfully!")
+        return redirect(url_for('contact'))
+    return render_template('contact_us.html')
 
 @app.route('/shop')
 def shop():
