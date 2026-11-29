@@ -6,6 +6,12 @@ from .models import (get_players, get_members, get_tournaments, get_tournament,
                       get_match, get_match_events, add_match_event, delete_match_event,
                       get_tournament_team, get_team_players, add_team_player, delete_team_player)
 
+
+import smtplib
+from email.message import EmailMessage
+
+from .config import PANTHERS_EMAIL, PANTHERS_EMAIL_PASSWORD
+
 @app.context_processor
 def inject_globals():
     return {'current_year':datetime.now().year}
@@ -139,11 +145,40 @@ def contact():
         email = request.form.get('email')
         subject = request.form.get('subject')
         message = request.form.get('message')
-        print(fullName)
-        print(email)
-        print(subject)
-        print(message)
-        flash("Your message has been sent successfully!")
+
+        email_message=EmailMessage()
+
+        email_message['subject']=f"New Contact Enquiry - {subject}"
+        email_message['From'] = PANTHERS_EMAIL
+        email_message['To'] = PANTHERS_EMAIL
+        email_message['Reply-To'] = email
+
+        email_message.set_content(
+            f""" New enquiry recieved from the Pathers website.
+
+                Name : {fullName}
+                Email : {email}
+                Subject : {subject}
+
+                Message :
+                {message}
+               """
+        )
+
+        try:
+            with smtplib.SMTP('smtp.gmail.com', 587) as server:
+                server.starttls()
+
+                server.login(
+                    PANTHERS_EMAIL,
+                    PANTHERS_EMAIL_PASSWORD
+                )
+                server.send_message(email_message)
+            flash("Your message has been sent successfully!")
+        except Exception as e:
+
+            print("Email error :", e)
+            flash("Sorry, we could not send your message.")
         return redirect(url_for('contact'))
     return render_template('contact_us.html')
 
