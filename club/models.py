@@ -364,7 +364,7 @@ def get_memories():
     connection = get_connection()
     cursor=None
     try:
-        cursor=connection.cursor()
+        cursor=connection.cursor(dictionary=True)
         cursor.execute("""Select image_url, image_filename, caption, tournament_year,
         season from gallery order by display_order""")
         return cursor.fetchall()
