@@ -202,15 +202,11 @@ color: #E1306c;
 transform: translateY(-2px);
 }
 
-.social-links a:hover .fa-facebook{
-color: #1877F2;
+.social-links .fa-youtube{
+color: #FF0033;
 transform: translateY(-2px);
 }
 
-.social-links a:hover .fa-x-twitter{
-color: #000000;
-transform: translateY(-2px);
-}
 
 .social-links a i {
 margin-right: 0;

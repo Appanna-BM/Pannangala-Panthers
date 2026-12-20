@@ -2,7 +2,7 @@
     min-height: 430px;
     background: 
     linear-gradient( rgba(3, 30, 22, 0.88),
-    rgba(3,30, 22, 0.92)), url("/images/gallery/gallery-hero.jpg");
+    rgba(3,30, 22, 0.92)), url("../images/Team_pic.jpeg");
     background-size: cover;
     background-position: center;
     display: flex;
@@ -60,7 +60,7 @@
 }
 
 .gallery-heading h2 {
-    color: white;
+    color: #0d3328;
     font-size: clamp(32px, 5vw, 55px);
     margin: 0;
     font-weight: 900;
@@ -148,6 +148,26 @@
     background: #0d3328;
 }
 
+.gallery-card:focus-visible {
+    outline: 3px solid #f4c400;
+    outline-offset: 3px;
+}
+
+.gallery-image-placeholder,
+.gallery-empty {
+    color: #d6ddd9;
+    text-align: center;
+}
+
+.gallery-image-placeholder {
+    display: grid;
+    height: 100%;
+    place-items: center;
+}
+
+.gallery-empty {
+    padding: 2rem 0;
+}
 
 .gallery-card img {
     width: 100%;
