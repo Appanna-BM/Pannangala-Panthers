@@ -1,0 +1,131 @@
+{% extends base.html%}
+{% block content %}
+
+<!-- Gallerry Hero-->
+<section class="gallery-hero">
+    <div class="gallery-hero-overlay">
+        <p class="gallery-small-title">PANNANGALA PANTHERS</p>
+        <h1>OUR <span>MOMENTS</span></h1>
+        <p class="gallery-description">A Collection of memories, matches and
+            unforgettable moments from the Panthers on and off the feild.
+        </p>
+
+    </div>
+</section>
+
+<!--Gallery Intro-->
+<section class="gallery-section">
+    <div class="gallery-heading">
+        <p>MEMORIES FROM THE FEILD</p>
+        <h2>TOURNAMENT <span>GALLERY</span></h2>
+    </div>
+
+    <!--KNHT-->
+    <div class="tournament-gallery">
+        <div class="tournament-title">
+            <div>
+                <span>{{gallery.season}}</span>
+                <h3>KNHT {{gallery.tournament_year}}</h3>
+            </div>
+            <p>Kodagu Hockey Knockout Tournament</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-card">
+                <img src="{{ url_for('static', filename='images/gallery/knht2026-1.jpg') }}" alt="KNHT ">
+                <div class="gallery-card-overlay">
+                    <span>KNHT {{gallery.tournament_year}} </span>
+                    <h4>Match Day</h4>
+                </div>
+            </div>
+
+
+            <div class="gallery-card">
+                <img src="{{ url_for('static', filename='images/gallery/knht2026-2.jpg') }}" alt="KNHT 2026 Panthers">
+
+                <div class="gallery-card-overlay">
+                    <span>KNHT {{gallery.tournament_year}}</span>
+                    <h4>On The Field</h4>
+                </div>
+            </div>
+
+
+            <div class="gallery-card">
+                <img src="{{ url_for('static', filename='images/gallery/knht2026-3.jpg') }}" 
+                alt="KNHT 2026 Panthers">
+
+                <div class="gallery-card-overlay">
+                    <span>KNHT {{gallery.tournament_year}}</span>
+                    <h4>Panthers</h4>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="{{ url_for('static', filename='images/gallery/knht2026-3.jpg') }}" 
+                alt="KNHT 2026 Panthers">
+
+                <div class="gallery-card-overlay">
+                    <span>KNHT {{gallery.tournament_year}}</span>
+                    <h4>CHAMPIONS</h4>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="{{ url_for('static', filename='images/gallery/knht2026-3.jpg') }}" 
+                alt="KNHT 2026 Panthers">
+
+                <div class="gallery-card-overlay">
+                    <span>KNHT {{gallery.tournament_year}}</span>
+                    <h4>RUNNERS</h4>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    </div>
+</section>
+
+<script>
+    const galleryCards = document.querySelectorAll(".gallery-card");
+    const lightbox = document.getElementById("galleryLightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    galleryCards.forEach(card => {
+
+        card.addEventListener("click", () => {
+
+            const image = card.querySelector("img");
+
+            lightboxImage.src = image.src;
+
+            lightbox.classList.add("active");
+        });
+
+    });
+
+
+    lightboxClose.addEventListener("click", () => {
+
+        lightbox.classList.remove("active");
+
+    });
+
+
+    lightbox.addEventListener("click", (event) => {
+
+        if (event.target === lightbox) {
+            lightbox.classList.remove("active");
+        }
+
+    });
+
+
+    document.addEventListener("keydown", (event) => {
+
+        if (event.key === "Escape") {
+            lightbox.classList.remove("active");
+        }
+
+    });
+</script>
+{%endblock%}

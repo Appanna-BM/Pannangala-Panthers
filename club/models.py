@@ -360,3 +360,16 @@ def delete_team_player(player_id, team_id):
             cursor.close()
         connection.close()
 
+def get_memories():
+    connection = get_connection()
+    cursor=None
+    try:
+        cursor=connection.cursor()
+        cursor.execute("""Select image_url, image_filename, caption, tournament_year,
+        season from gallery order by display_order""")
+        return cursor.fetchall()
+    finally:
+        if cursor is not None:
+            cursor.close()
+        connection.close()
+

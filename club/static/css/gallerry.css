@@ -1,0 +1,305 @@
+.gallery-hero{
+    min-height: 430px;
+    background: 
+    linear-gradient( rgba(3, 30, 22, 0.88),
+    rgba(3,30, 22, 0.92)), url("/images/gallery/gallery-hero.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+.gallery-hero-overlay{
+    max-width: 850px;
+    padding: 40px 20px;
+}
+
+.gallery-small-title{
+    color: #f4c400;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.gallery-hero h1{
+    color: white;
+    font-size: clamp(45px, 7vw, 85px);
+    font-weight: 900;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.gallery-hero h1 span{
+    color: #f4c400;
+}
+
+.gallery-description{
+    color: #d6ddd9;
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 650px;
+    margin: 20px auto 0;
+}
+
+/*Main gallery section*/
+.gallery-heading{
+    text-align: center;
+    margin-bottom: 75px;
+}
+
+.gallery-heading > p{
+    color: #f4c400;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.gallery-heading h2 {
+    color: white;
+    font-size: clamp(32px, 5vw, 55px);
+    margin: 0;
+    font-weight: 900;
+}
+
+
+.gallery-heading h2 span {
+    color: #f4c400;
+}
+
+
+.heading-line {
+    width: 65px;
+    height: 4px;
+    background: #f4c400;
+    margin: 20px auto 0;
+}
+
+
+/* =========================
+   TOURNAMENT SECTION
+========================= */
+
+.tournament-gallery {
+    max-width: 1250px;
+    margin: 0 auto 90px;
+}
+
+
+.tournament-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 25px;
+    border-left: 4px solid #f4c400;
+    padding-left: 18px;
+}
+
+
+.tournament-title > div {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+
+.tournament-title span {
+    color: #f4c400;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+.tournament-title h3 {
+    color: white;
+    font-size: 30px;
+    margin: 0;
+    font-weight: 800;
+}
+
+
+.tournament-title p {
+    color: #aab9b3;
+    margin: 0;
+    font-size: 14px;
+}
+
+
+/* =========================
+   PHOTO GRID
+========================= */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+
+.gallery-card {
+    height: 320px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: #0d3328;
+}
+
+
+.gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+
+    transition: transform 0.5s ease;
+}
+
+
+.gallery-card:hover img {
+    transform: scale(1.08);
+}
+
+
+/* =========================
+   IMAGE OVERLAY
+========================= */
+
+.gallery-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        transparent 45%,
+        rgba(0, 0, 0, 0.85)
+    );
+
+    pointer-events: none;
+}
+
+
+.gallery-card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    padding: 25px;
+    z-index: 2;
+}
+
+
+.gallery-card-overlay span {
+    color: #f4c400;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+
+.gallery-card-overlay h4 {
+    color: white;
+    margin: 6px 0 0;
+    font-size: 22px;
+}
+
+
+/* =========================
+   LIGHTBOX
+========================= */
+
+.gallery-lightbox {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.92);
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 9999;
+
+    padding: 30px;
+}
+
+
+.gallery-lightbox.active {
+    display: flex;
+}
+
+
+.gallery-lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+
+    object-fit: contain;
+}
+
+
+.lightbox-close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+
+    background: none;
+    border: none;
+
+    color: white;
+    font-size: 45px;
+
+    cursor: pointer;
+}
+
+
+.lightbox-close:hover {
+    color: #f4c400;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 850px) {
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tournament-title {
+        display: block;
+    }
+
+    .tournament-title p {
+        margin-top: 8px;
+    }
+}
+
+
+@media (max-width: 550px) {
+
+    .gallery-hero {
+        min-height: 350px;
+    }
+
+    .gallery-section {
+        padding: 60px 5%;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-card {
+        height: 280px;
+    }
+
+    .tournament-gallery {
+        margin-bottom: 65px;
+    }
+}
