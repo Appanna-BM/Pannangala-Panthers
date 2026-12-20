@@ -4,7 +4,7 @@ from flask import render_template, redirect, url_for, flash, request, abort
 from .models import (get_players, get_members, get_tournaments, get_tournament,
                       get_tournament_teams, get_tournament_matches,
                       get_match, get_match_events, add_match_event, delete_match_event,
-                      get_tournament_team, get_team_players, add_team_player, delete_team_player)
+                      get_tournament_team, get_team_players, add_team_player, delete_team_player, get_memories)
 
 
 import smtplib
@@ -136,7 +136,8 @@ def delete_team_player_route(team_id, player_id):
 
 @app.route('/gallery')
 def gallery():
-    return render_template('gallery.html')
+    memories=get_memories()
+    return render_template('gallery.html', memories=memories)
 
 @app.route('/contact', methods=['GET','POST'])
 def contact():
