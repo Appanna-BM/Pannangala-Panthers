@@ -1,0 +1,370 @@
+/*membership page*/
+.membership-page{
+    min-height: 100vh;
+    background: #061f18;
+    color: white;
+}
+
+/*membership hero*/
+.membership-hero {
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 20px;
+    background:
+        linear-gradient(
+            rgba(3, 30, 22, 0.88),
+            rgba(3, 30, 22, 0.94)
+        ),
+        url("../images/logo.png");
+
+        background-size: cover;
+        background-position: center;
+}
+
+.membership-label {
+    color:#f4c400;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.membership-hero h1{
+    font-size: clamp(42px, 7vw, 78px);
+    font-weight: 900;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.membership-hero h1 span {
+    color: #f4c400;
+}
+
+.membership-hero p{
+    max-width: 600px;
+    color: #c8d1cd;
+    font-size: 17px;
+    line-height: 1.7;
+     margin-top: 20px;
+}
+
+.membership-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 25px;
+    display: flex;
+    justify-content: center;
+    /*grid-template-columns: 1.35fr 0.65fr;
+    gap: 30px;*/
+}
+
+.membership-form-card{
+    background: #0b2d24;
+    border: 1px solid rgbba(255, 255, 255 ,0.0.8);
+    padding: 45px;
+    border-radius: 4px;
+}
+
+.section-title{
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    margin-bottom: 35px;
+}
+
+.section-title > span{
+    color: #f4c400;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.section-title p{
+    color: #f4c400;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.section-title h2{
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.section-title.small{
+    margin-top: 45px;
+}
+
+.section-title-small > span{
+    color: #f4c400;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+
+/*Form*/
+
+.form-row{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group{
+    margin-bottom: 22px;
+}
+
+.form-group label{
+    display: block;
+    color: #dce5e1;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
+}
+
+.form-group input{
+    width: 100%;
+    box-sizing: border-box;
+    background: #061f18;
+    border: 1px solid #29483e;
+    color: white;
+    padding: 15px 16px;
+    border-radius: 3px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.25s;
+}
+
+.form-group input:focus{
+    border-color: #f4c400;
+    box-shadow: 0 0 0 2px rgba(244, 196, 0, 0.08);
+}
+
+.form-group input::placeholder{
+    color: #71837c;
+}
+
+.form-group small{
+    display: block;
+    color: #7f938b;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+/*upload*/
+
+.upload-box{
+    position: relative;
+}
+
+.upload-box input{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.upload-label{
+    min-height: 130px;
+    border: 1px dashed #49655b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.upload-label:hover{
+    border-color: #f4c400;
+    background: rgba(244, 196, 0, 0.3);
+}
+
+.upload-icon{
+    font-size: 28px;
+    color: #f4c400;
+    margin-bottom: 8px;
+}
+
+.upload-label strong{
+    font-size: 13px;
+    color: white;
+}
+
+.upload-label small{
+    margin-top: 5px;
+}
+
+/*NOTE*/
+
+.membership-note {
+
+    display: flex;
+    gap: 12px;
+    padding: 15px;
+    background: rgba(244, 196, 0, 0.5);
+    border-left: 3px solid #f4c400;
+    margin: 25px 0;
+}
+
+.membership-note > span{
+    color: #f4c400;
+    font-weight: 900;
+}
+
+.membership-note p{
+    color: #aebdb7;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/*Submit Button*/
+.membership-submit{
+    width: 100%;
+    padding: 17px;
+    border: none;
+    background: #f4c400;
+    color: #071c16;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    transition: 0.25s;
+}
+
+.membership-submit:hover{
+    background: #ffd633;
+    transform: translateY(-2px);
+}
+
+.membership-submit span{
+    font-size: 20px;
+}
+
+/*Payment card*/
+.membership-payment-card{
+    background: #f4c400;
+    color: #071c16;
+    padding: 35px;
+    align-self: start;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.payment-top p{
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 900;
+    margin: 0;
+}
+
+.payment-top h2{
+    font-size: 58px;
+    margin: 5px 0;
+    font-weight: 900;
+}
+
+.payment-top span{
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.qr-container {
+    background: white;
+    padding: 20px;
+    margin: 30px auto;
+    width: 230 px;
+    box-sizing: border-box;
+}
+
+.qr-placeholder{
+    width: 190px;
+    height: 190px;
+    margin: auto;
+    background: repeating-linear-gradient(45deg, #071c16 0, #071c16 4px, white 4px, white 8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qr-placeholder span{
+    background: white;
+    padding: 10px;
+    font-size: 24px;
+    font-weight: 900;
+}
+
+/*payment instruction*/
+
+.payment-instructions > p{
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 auto 20px;
+    max-width: 280px;
+}
+
+.upi-id span{
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.upi-id strong{
+    font-size: 13px;
+}
+
+/*payment warning*/
+
+.payment-warning{
+    margin-top: 20px;
+    display: flex;
+    gap: 8px;
+    text-align: left;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.payment-warning span{
+    font-weight: 900;
+    font-size: 16px;
+}
+
+.payment-warning p{
+    margin: 0;
+}
+
+@media (max-width: 550px) {
+
+    .membership-form-card {
+        padding: 28px 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .membership-hero {
+        min-height: 330px;
+    }
+
+    .payment-top h2 {
+        font-size: 48px;
+    }
+
+}

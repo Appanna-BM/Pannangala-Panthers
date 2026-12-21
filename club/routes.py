@@ -4,7 +4,8 @@ from flask import render_template, redirect, url_for, flash, request, abort
 from .models import (get_players, get_members, get_tournaments, get_tournament,
                       get_tournament_teams, get_tournament_matches,
                       get_match, get_match_events, add_match_event, delete_match_event,
-                      get_tournament_team, get_team_players, add_team_player, delete_team_player, get_memories)
+                      get_tournament_team, get_team_players, add_team_player, delete_team_player, get_memories,
+                      )
 
 
 import smtplib
@@ -186,6 +187,57 @@ def contact():
 @app.route('/shop')
 def shop():
     return render_template('shop.html')
+
+@app.route('/membership', methods=['GET','POST'])
+def membership():
+    if request.method=='POST':
+        first_name=request.form.get('first_name')
+        last_name=request.form.get('last_name')
+        email=request.form.get('email')
+        transaction_id=request.form.get('transaction_id')
+        amount=3000.00
+        payment_screenshot=request.files.get('payment_screenshot')
+
+        #Validation 
+        if not first_name or not last_name or not email:
+            flash("Please fill in all your details.")
+            return redirect(url_for('membership'))
+
+        if not transaction_id:
+            flash("Please enter your transaction ID.")
+            return redirect(url_for('membership'))
+
+        if not payment_screenshot:
+            flash("please upload your payment screenshot")
+            return redirect(url_for('membership'))
+
+        try:
+            application_id=create_membership_application(
+                first_name=first_name,
+                last_name=last_name,
+                email=email,
+                transaction_id=transaction_id,
+                payment_screenshot=payment_screenshot.filename,
+                amount=amount
+            )
+            print("Membership application id:", application_id)
+            flash(
+                "Membership application submitted successfully! "
+                "Your payment will be verified by the Panthers team."
+            )
+
+        except Exception as e:
+
+            print("Membership error:", e)
+
+            flash(
+                "We could not submit your application. "
+                "Please check your details and try again."
+            )
+
+        return redirect(url_for('membership'))
+
+    return render_template('/membership/membership.html')
 
 @app.route('/login_page')
 def login_page():

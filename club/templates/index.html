@@ -33,7 +33,7 @@
       </p>
 
       <div class="pp-hero__actions reveal" style="--d:.24s">
-        <a class="pp-btn pp-btn--gold" href="/contact">Join the Pride</a>
+        <a class="pp-btn pp-btn--gold" href="{{ url_for('membership') }}">Join the Pride</a>
         <a class="pp-btn pp-btn--ghost" href="/tournament">View Fixtures</a>
       </div>
 
@@ -172,7 +172,7 @@
       <h2>Be part of the <span class="pp-gold">legacy</span></h2>
       <p>Play, support or sponsor — there is a place for you in the Panthers family.</p>
       <div class="pp-hero__actions">
-        <a class="pp-btn pp-btn--gold" href="{{url_for('contact') }}">Apply for membership</a>
+        <a class="pp-btn pp-btn--gold" href="{{ url_for('membership') }}">Apply for membership</a>
         <a class="pp-btn pp-btn--ghost" href="{{url_for('shop') }}">Visit the shop</a>
       </div>
     </div>
