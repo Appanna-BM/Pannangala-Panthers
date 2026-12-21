@@ -1,15 +1,35 @@
 from club import app
+import io
+
+import uuid
+import urllib.parse
+import qrcode
+import base64
+
 from datetime import datetime
 from flask import render_template, redirect, url_for, flash, request, abort
 from .models import (get_players, get_members, get_tournaments, get_tournament,
                       get_tournament_teams, get_tournament_matches,
                       get_match, get_match_events, add_match_event, delete_match_event,
                       get_tournament_team, get_team_players, add_team_player, delete_team_player, get_memories,
-                      )
+                      create_membership_application)
 
 
 import smtplib
 from email.message import EmailMessage
+import cloudinary
+import cloudinary.uploader
+from .config import(PANTHERS_EMAIL, PANTHERS_EMAIL_PASSWORD, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET)
+cloudinary.config(
+    cloud_name=CLOUDINARY_CLOUD_NAME,
+    api_key=CLOUDINARY_API_KEY,
+    api_secret=CLOUDINARY_API_SECRET,
+    secure=True
+)
+ALLOWED_IMAGE_TYPE={
+    'image/jpeg',
+    'image/png'
+}
 
 from .config import PANTHERS_EMAIL, PANTHERS_EMAIL_PASSWORD
 
@@ -188,13 +208,44 @@ def contact():
 def shop():
     return render_template('shop.html')
 
+#Generating members reference number
+def generate_membership_reference():
+    return "PAN-"+uuid.uuid4().hex[:8].upper()
+
+#Building upi payment url
+def create_upi_payment_url(reference):
+    upi_params={
+        "pa":"8792442152@uboi",
+        "pn":"Pannangala Panthers Club",
+        "am":"3000.00",
+        "tr":reference,
+        "tn":f"Panthers Membership {reference}",
+        "cu":"INR"
+    }
+    query_string=urllib.parse.urlencode(upi_params)
+    return f"upi://pay?{query_string}"
+
+#Generating qr code
+def generate_qr_base64(payment_url):
+    qr=qrcode.QRCode(version=1, error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=10, border=4)
+    qr.add_data(payment_url)
+    qr.make(fit=True)
+
+    qr_image=qr.make_image(fill_color="black", back_color="white")
+    image_buffer = io.BytesIO()
+    qr_image.save(image_buffer, format="PNG")
+    image_buffer.seek(0)
+
+    encoded_image = base64.b64encode(image_buffer.getvalue()).decode("utf-8")
+    return encoded_image
+
 @app.route('/membership', methods=['GET','POST'])
 def membership():
     if request.method=='POST':
-        first_name=request.form.get('first_name')
-        last_name=request.form.get('last_name')
-        email=request.form.get('email')
-        transaction_id=request.form.get('transaction_id')
+        first_name=request.form.get('first_name').strip()
+        last_name=request.form.get('last_name').strip()
+        email=request.form.get('email').strip()
+        transaction_id=request.form.get('transaction_id').strip()
         amount=3000.00
         payment_screenshot=request.files.get('payment_screenshot')
 
@@ -211,33 +262,156 @@ def membership():
             flash("please upload your payment screenshot")
             return redirect(url_for('membership'))
 
+        if payment_screenshot.mimetype not in ALLOWED_IMAGE_TYPE:
+            flash("Only JPG and PNG images are allowed.")
+            return redirect(url_for('membership'))
+
         try:
+            #Read screenshot
+            screenshot_bytes=payment_screenshot.read()
+
+            #upload to cloudinary
+            upload_result=cloudinary.uploader.upload(
+                io.BytesIO(screenshot_bytes), folder="pannangala_panthers/membership_payments",
+                resource_type="image"
+            )
+            screenshot_url=upload_result["secure_url"]
+
+            #save to mysql
             application_id=create_membership_application(
                 first_name=first_name,
                 last_name=last_name,
                 email=email,
                 transaction_id=transaction_id,
-                payment_screenshot=payment_screenshot.filename,
+                payment_screenshot=screenshot_url,
                 amount=amount
             )
-            print("Membership application id:", application_id)
+
+            #create email
+            email_message=EmailMessage()
+            email_message['subject']=(f"New Membership Application {application_id}")
+            email_message['From']=PANTHERS_EMAIL
+            email_message['To']=PANTHERS_EMAIL
+
+            email_message['Reply-To']=email
+            email_message.set_content(f"""
+            New Pannangala Panthers Membership Application
+
+            Application ID:
+            {application_id}
+
+            --------------------------------
+
+            MEMBER DETAILS
+
+            First Name:
+            {first_name}
+
+            Last Name:
+            {last_name}
+
+            Email:
+            {email}
+            --------------------------------
+
+            PAYMENT DETAILS
+
+            Membership Amount:
+            ₹3,000
+
+            Transaction ID:
+            {transaction_id}
+
+            Payment Screenshot:
+            {screenshot_url}
+
+            --------------------------------
+
+            STATUS
+
+            Pending verification
+
+            Please verify the UPI transaction before approving
+            the membership.
+
+            Pannangala Panthers
+            """)
+ 
+            # ATTACH SCREENSHOT
+           
+
+            if payment_screenshot.mimetype == 'image/png':
+                image_subtype = 'png'
+            else:
+                image_subtype = 'jpeg'
+
+            email_message.add_attachment(
+                screenshot_bytes,
+                maintype='image',
+                subtype=image_subtype,
+                filename=payment_screenshot.filename
+            )
+
+
+           
+            # SEND EMAIL
+            
+
+            with smtplib.SMTP(
+                'smtp.gmail.com',
+                587
+            ) as server:
+
+                server.starttls()
+
+                server.login(
+                    PANTHERS_EMAIL,
+                    PANTHERS_EMAIL_PASSWORD
+                )
+
+                server.send_message(email_message)
+
+
+            print(
+                "Membership application:",
+                application_id
+            )
+
+            print(
+                "Cloudinary URL:",
+                screenshot_url
+            )
+
+
             flash(
                 "Membership application submitted successfully! "
                 "Your payment will be verified by the Panthers team."
             )
 
+
         except Exception as e:
 
-            print("Membership error:", e)
+            print(
+                "Membership application error:",
+                e
+            )
 
             flash(
-                "We could not submit your application. "
-                "Please check your details and try again."
+                "Something went wrong while submitting "
+                "your membership application."
             )
+
 
         return redirect(url_for('membership'))
 
-    return render_template('/membership/membership.html')
+
+    membership_reference = generate_membership_reference()
+    payment_url=create_upi_payment_url(membership_reference)
+    qr_code=generate_qr_base64(payment_url)
+
+    return render_template('/membership/membership.html', qr_code=qr_code,
+                           membership_reference=membership_reference)
+
 
 @app.route('/login_page')
 def login_page():

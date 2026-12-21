@@ -276,21 +276,24 @@
     font-weight: 900;
 }
 
+/*
 .payment-top span{
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1px;
 }
-
+*/
 .qr-container {
     background: white;
     padding: 20px;
     margin: 30px auto;
-    width: 230 px;
+    width: 270px;
+    max-width: 100%;
     box-sizing: border-box;
+    text-align: center;
 }
 
-.qr-placeholder{
+/*.qr-placeholder{
     width: 190px;
     height: 190px;
     margin: auto;
@@ -305,6 +308,26 @@
     padding: 10px;
     font-size: 24px;
     font-weight: 900;
+}*/
+
+.membership-qr{
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.payment-reference{
+margin-top: 15px;
+font-size: 11px;
+letter-spacing: 1px;
+color: #071c16;
+}
+
+.payment-reference strong{
+font-weight: 900;
 }
 
 /*payment instruction*/

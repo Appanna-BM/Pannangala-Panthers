@@ -6,7 +6,7 @@
 {%block content%}
 <section class="membership-page">
     <div class="membership-hero">
-        <p class="membership-label">PANNANGALA PANTHERS</p>
+        <p class="membership-label">PANNANGALA PANTHERS CLUB</p>
         <h1>JOIN THE <span>PANTHERS</span></h1>
         <p>Become a member of the Panthers family and be part of our hockey journey.</p> 
     </div>
@@ -88,24 +88,19 @@
 
                 <p>MEMBERSHIP FEE</p>
 
-                <h2>₹3,000</h2>
-
-                <span>ANNUAL MEMBERSHIP</span>
+                <h2>₹3,000 </h2>
 
             </div>
 
 
             <div class="qr-container">
-
-                <!-- Temporary QR placeholder -->
-                <div class="qr-placeholder">
-
-                    <span>QR</span>
-
-                </div>
-
+                <img src="data:image/png;base64,{{ qr_code }}"
+                     alt="Pannangala Panthers Payment QR" class="membership-qr">
+                <p class="payment-reference">
+                    PAYMENT REF:
+                    <strong>{{ membership_reference }}</strong>
+                </p>
             </div>
-
 
             <div class="payment-instructions">
 
@@ -120,7 +115,7 @@
 
                     <span>UPI ID</span>
 
-                    <strong>pannangalapanthers@upi</strong>
+                    <strong>8792442152@uboi</strong>
 
                 </div>
 
@@ -139,8 +134,6 @@
             </div>
 
         </div>
-
-    </div>
 
 </section>
 

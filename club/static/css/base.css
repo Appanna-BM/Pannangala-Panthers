@@ -67,11 +67,11 @@ font-size:17px;
 color: #0F5132;
 }
 
-.club-info p{
+.club-info span{
 margin: 0;
-font-weight: 400px;
-font-size:13px;
-color: #8a5a00;
+font-weight: 700px;
+font-size:17px;
+color: #f5c518;
 }
 
 .nav-links {
