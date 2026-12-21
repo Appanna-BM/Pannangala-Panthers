@@ -2,7 +2,7 @@
     min-height: 430px;
     background: 
     linear-gradient( rgba(3, 30, 22, 0.88),
-    rgba(3,30, 22, 0.92)), url("../images/Team_pic.jpeg");
+    rgba(3,30, 22, 0.92)), url("../images/gallery/PanthersPink.jpeg");
     background-size: cover;
     background-position: center;
     display: flex;
@@ -119,6 +119,10 @@
     font-size: 30px;
     margin: 0;
     font-weight: 800;
+}
+
+.tournament-title h3.tournament-title-2026 {
+    color: #f4c400;
 }
 
 
