@@ -1,0 +1,147 @@
+{%extends "base.html" %}
+{% block head %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/membership.css') }}">
+{% endblock %}
+{%block content%}
+<section class="membership-page">
+    <div class="membership-hero">
+        <p class="membership-label">PANNANGALA PANTHERS</p>
+        <h1>JOIN THE <span>PANTHERS</span></h1>
+        <p>Become a member of the Panthers family and be part of our hockey journey.</p> 
+    </div>
+
+    <!--MAin content-->
+    <div class="membership-container">
+        <!--left side form-->
+        <div class="membership-form-card">
+            <div class="section-title">
+                <span>01</span>
+                <div>
+                    <p>MEMBERSHIP APPLICATION</p>
+                    <h2>Your Details</h2>
+                </div>
+            </div>
+
+            <form method="post" action="{{url_for('membership')}}" enctype="multipart/form-data">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="first_name">FIRST NAME</label>
+                        <input type="text" id="first_name" name="first_name" placeholder="Enter your first name" required>   
+                    </div>
+                    <div class="form-group">
+                        <label for="last_name">LAST NAME</label>
+                        <input type="text" id="last_name" name="last_name" placeholder="Enter your last name" required>
+                    </div>
+                </div>
+                    <div class="form-group">
+                        <label for="email">EMAIL ADDRESS</label>
+                        <input type="email" id="email" name="email" placeholder="name@gmail.com" required>
+                    </div>
+                    <div class="payment-input-section">
+                        <div class="section-title-small">
+                            <span>02</span>
+                            <div>
+                                <p>PAYMENT DETAILS</p>
+                                <h2>TRANSACTION ID</h2>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="transaction_id">UPI TRANSACTION ID</label>
+                            <input type="text" id="transaction_id" name="transaction_id" placeholder="Enter your UPI Transaction id" required>
+                            <small>complete the Rs.3,000 payment before submitting </small>
+                        </div>
+                        <div class="form-group">
+                            <label for="payment-screenshot">
+                                PAYMENT SCREENSHOT
+                            </label>
+                            <div class="upload-box">
+                                <input type="file" id="payment-screenshot" name="payment-screenshot"
+                                accept="image/png, image/jpeg, image/jpg" required>
+                                <label for="payment-screenshot" class="upload-label">
+                                    <i class="fa-solid fa-cloud-arrow-up upload-icon" aria-hidden="true"></i>
+                                    <span>Choose payment screenshot</span>
+                                    <strong>UPLOAD SCREENSHOT</strong>
+                                    <small>JPG or PNG . Maximum 5 MB</small>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--TERMS-->
+                    <div class="membership-note">
+                        <span>!</span>
+                        <p>Please make sure the transaction ID and payment screenshot are 
+                            correct. Membership applications are verified manually before approval.
+                        </p>
+                    </div>
+
+                    <!--Submit-->
+                    <button type="submit" class="membership-submit">SUBMIT MEMBERSHIP <span>→</span></button>
+            </form>
+        </div>
+    </div>
+    <!-- RIGHT SIDE : PAYMENT -->
+        <div class="membership-payment-card">
+
+            <div class="payment-top">
+
+                <p>MEMBERSHIP FEE</p>
+
+                <h2>₹3,000</h2>
+
+                <span>ANNUAL MEMBERSHIP</span>
+
+            </div>
+
+
+            <div class="qr-container">
+
+                <!-- Temporary QR placeholder -->
+                <div class="qr-placeholder">
+
+                    <span>QR</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="payment-instructions">
+
+                <h3>SCAN & PAY</h3>
+
+                <p>
+                    Open your UPI application and scan the QR code
+                    to pay the membership fee.
+                </p>
+
+                <div class="upi-id">
+
+                    <span>UPI ID</span>
+
+                    <strong>pannangalapanthers@upi</strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="payment-warning">
+
+                <span>✓</span>
+
+                <p>
+                    Pay exactly <strong>₹3,000</strong> and keep your
+                    transaction ID and payment screenshot.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

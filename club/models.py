@@ -373,3 +373,50 @@ def get_memories():
             cursor.close()
         connection.close()
 
+def create_membership_application(
+    first_name,
+    last_name,
+    email,
+    transaction_id,
+    payment_screenshot,
+    amount=3000.00
+):
+    connection = get_connection()
+    cursor = None
+
+    try:
+        cursor = connection.cursor()
+
+        query = """
+            INSERT INTO membership_applications
+            (
+                first_name,
+                last_name,
+                email,
+                transaction_id,
+                payment_screenshot,
+                amount
+            )
+            VALUES (%s, %s, %s, %s, %s, %s)
+        """
+
+        values = (
+            first_name,
+            last_name,
+            email,
+            transaction_id,
+            payment_screenshot,
+            amount
+        )
+
+        cursor.execute(query, values)
+
+        connection.commit()
+
+        return cursor.lastrowid
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+        connection.close()
