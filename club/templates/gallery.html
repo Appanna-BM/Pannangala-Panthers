@@ -33,9 +33,9 @@
                         {% if first_memory.season %}
                             <span>{{ first_memory.season }}</span>
                         {% endif %}
-                        <h3>KNHT {{ tournament_year }}</h3>
+                        <h3 class="{% if tournament_year|string == '2026' %}tournament-title-2026{% endif %}">KNHT {{ tournament_year }}</h3>
                     </div>
-                    <p>Kodagu Hockey Knockout Tournament</p>
+                    <!--<p>Kodagu Hockey Knockout Tournament</p>-->
                 </div>
 
                 <div class="gallery-grid">
