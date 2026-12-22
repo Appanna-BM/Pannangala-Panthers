@@ -117,7 +117,7 @@ def admin_dashboard():
     if not is_admin_logged_in():
         return redirect(url_for('admin.admin_login'))
 
-    return f"Welcome {session['admin_name']}! Admin dashboard is working."
+    return render_template('admin_portal/admin-dashboard.html')
 
 @admin.route('/logout')
 def admin_logout():
